@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Pastel Reference Palette */
+  --color-pastel-canvas: #F6F8FC;
+  --color-pastel-header: #E8EFFC;
+  --color-pastel-border: #E2E8F4;
+  --color-pastel-navy: #1B1F3B;
+  --color-pastel-indigo: #3F4B8A;
+  --color-pastel-periwinkle: #96AEF8;
+  --color-pastel-mint: #7CE0D3;
+  --color-pastel-sky: #87D9FA;
+  --color-pastel-butter: #FDE078;
+  --color-pastel-blush: #F9A2A2;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  button, [role="button"], select, input[type="date"], input[type="month"] {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.table-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.table-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.table-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(63, 75, 138, 0.25);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

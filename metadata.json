@@ -1,0 +1,6 @@
+{
+  "name": "Forewarn",
+  "description": "Proactive expense and subscription tracker with carry-over budgets, safe-to-spend guidance, renewal alerts, month-end forecasting, analytics, and CSV import/export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

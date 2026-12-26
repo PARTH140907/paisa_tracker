@@ -1,0 +1,236 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile, display preferences, and monthly budget limits.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "overallMonthly": {
+          "type": "number"
+        },
+        "budgetFood": {
+          "type": "number"
+        },
+        "budgetTravel": {
+          "type": "number"
+        },
+        "budgetRent": {
+          "type": "number"
+        },
+        "budgetShopping": {
+          "type": "number"
+        },
+        "budgetBills": {
+          "type": "number"
+        },
+        "budgetOther": {
+          "type": "number"
+        },
+        "carryOverEnabled": {
+          "type": "boolean"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["INR", "USD", "EUR", "GBP"]
+        },
+        "todayDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"]
+        },
+        "defaultReminderDays": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "overallMonthly",
+        "budgetFood",
+        "budgetTravel",
+        "budgetRent",
+        "budgetShopping",
+        "budgetBills",
+        "budgetOther",
+        "carryOverEnabled",
+        "currency",
+        "todayDate",
+        "theme",
+        "defaultReminderDays",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "A single expense or income entry owned by a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "type": {
+          "type": "string",
+          "enum": ["expense", "income"]
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Food", "Travel", "Rent", "Shopping", "Bills", "Other", "Income"]
+        },
+        "amount": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "isRecurring": {
+          "type": "boolean"
+        },
+        "subscriptionId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "date",
+        "type",
+        "category",
+        "amount",
+        "note",
+        "isRecurring",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "A recurring monthly or yearly subscription owned by a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "amount": {
+          "type": "number"
+        },
+        "billingCycle": {
+          "type": "string",
+          "enum": ["Monthly", "Yearly"]
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Food", "Travel", "Rent", "Shopping", "Bills", "Other"]
+        },
+        "nextRenewalDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Active", "Paused"]
+        },
+        "reminderDays": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "amount",
+        "billingCycle",
+        "category",
+        "nextRenewalDate",
+        "status",
+        "reminderDays",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Private user profile, display preferences, and monthly budget configuration."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "Transaction" },
+      "description": "User's private expense and income ledger entries."
+    },
+    "/users/{userId}/subscriptions/{subscriptionId}": {
+      "schema": { "$ref": "Subscription" },
+      "description": "User's private recurring subscriptions and renewal tracking."
+    }
+  }
+}
